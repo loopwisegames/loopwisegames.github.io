@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 document.documentElement.classList.add('js');
-(function(){var t;try{t=localStorage.getItem('sca-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();
+(function(){var t;try{t=localStorage.getItem('sca-theme')}catch(e){}if(!t)t='dark';document.documentElement.dataset.theme=t})();
 </script>
 <style>
 :root{
@@ -40,8 +40,9 @@ button{font:inherit;color:inherit}
 /* nav */
 .nav{position:sticky;top:12px;z-index:50;margin-top:12px}
 .nav .bar{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);border:1px solid var(--line);box-shadow:var(--shadow)}
-.brand{display:flex;align-items:center;background:#fff;border-radius:999px;padding:5px 12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.brand img{height:30px}
+.brand{display:flex;align-items:center;padding:2px 8px}
+.lg-d{display:none}[data-theme=dark] .lg-d{display:block}[data-theme=dark] .lg-l{display:none}
+.brand img{height:36px;width:auto}
 .links{display:flex;gap:4px;margin-left:auto}
 .links a{padding:9px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--dim);transition:.25s}
 .links a:hover{color:var(--text);background:var(--soft)}
@@ -68,8 +69,8 @@ button{font:inherit;color:inherit}
 @keyframes breathe{to{transform:translate3d(-3%,2%,0) scale(1.08)}}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center}
 @media(max-width:960px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:130px}}
-.logo-badge{display:inline-flex;background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 20px 50px -10px rgba(225,29,63,.55);position:relative;overflow:hidden;margin-bottom:26px}
-.logo-badge img{height:58px}
+.logo-badge{display:inline-flex;background:none;border-radius:14px;padding:0;filter:drop-shadow(0 10px 30px rgba(225,29,63,.45));position:relative;overflow:hidden;margin-bottom:26px}
+.logo-badge img{height:clamp(64px,7vw,92px);width:auto}
 .logo-badge::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-20deg);animation:shine 4.5s 2s ease-in-out infinite}
 @keyframes shine{0%{left:-60%}30%,100%{left:140%}}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);font-size:13px;color:#e7e7ee;backdrop-filter:blur(10px)}
@@ -239,7 +240,7 @@ a.ccard:hover{transform:translateX(6px);border-color:var(--red)}
 /* footer */
 footer{padding:60px 0 120px;border-top:1px solid var(--line)}
 .foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
-.foot .brand img{height:38px}
+.foot .brand img{height:48px}
 .foot .soc{display:flex;gap:10px}
 .foot small{color:var(--dim)}
 .lock{background:none;border:0;color:var(--dim);text-decoration:underline;cursor:pointer;font-size:13px}
@@ -311,7 +312,7 @@ body.admin .bookings{display:block}
 
 <div class="marquee" aria-hidden="true"><div class="track"><span><i>♫</i>Car Audio</span><span><i>✦</i>Starlight Roofs</span><span><i>◆</i>Leather Interiors</span><span><i>▣</i>Android Screens</span><span><i>◎</i>Steering Upgrades</span><span><i>✺</i>LED Lighting</span><span><i>⚙</i>Expert Fitting</span><span><i>♫</i>Car Audio</span><span><i>✦</i>Starlight Roofs</span><span><i>◆</i>Leather Interiors</span><span><i>▣</i>Android Screens</span><span><i>◎</i>Steering Upgrades</span><span><i>✺</i>LED Lighting</span><span><i>⚙</i>Expert Fitting</span></div></div>
 <header class="nav"><div class="wrap"><div class="bar">
- <a class="brand" href="#top" aria-label="Home"><img src="logo-wide.jpg" alt="Sameera Car Audio & Accessories"></a>
+ <a class="brand" href="#top" aria-label="Home"><img class="lg-l" src="logo-light.png" alt="Sameera Car Audio &amp; Accessories"><img class="lg-d" src="logo-dark.png" alt=""></a>
  <nav class="links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#videos">Videos</a><a href="#book">Book</a><a href="#contact">Contact</a></nav>
  <button class="icon-btn lockbtn" onclick="toggleAdmin()" aria-label="Owner login" title="Owner login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="badge" id="badge"></span></button>
  <button class="icon-btn theme" onclick="toggleTheme()" aria-label="Switch light or dark"><svg id="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
@@ -327,7 +328,7 @@ body.admin .bookings{display:block}
  <canvas id="stars"></canvas>
  <div class="wrap hero-grid">
   <div>
-   <div class="logo-badge" id="hlogo"><img src="logo-wide.jpg" alt=""></div><br>
+   <div class="logo-badge" id="hlogo"><img src="logo-dark.png" alt="Sameera Car Audio &amp; Accessories"></div><br>
    <span class="pill hin"><span class="dot">4.5★</span> 176 Google reviews · 100% recommended on Facebook</span>
    <h1><span class="line"><span>Your car.</span></span><span class="line"><span class="grad">First class.</span></span></h1>
    <p class="lead hin">Car audio, starlight roofs, luxury leather interiors, Android screens and steering upgrades. Built with care in Yakkala.</p>
@@ -460,7 +461,7 @@ body.admin .bookings{display:block}
 </div></section>
 
 <footer><div class="wrap foot">
- <a class="brand" href="#top"><img src="logo-wide.jpg" alt="Sameera Car Audio & Accessories"></a>
+ <a class="brand" href="#top"><img class="lg-l" src="logo-light.png" alt="Sameera Car Audio &amp; Accessories"><img class="lg-d" src="logo-dark.png" alt=""></a>
  <div><small>© 2026 Sameera Car Audio & Accessories, Yakkala</small><br><small>Website by Bhanuka Praneeth Photography · <button class="lock" onclick="toggleAdmin()">Owner login</button></small></div>
  <div class="soc"><a class="icon-btn" href="https://www.facebook.com/p/Sameera-car-Accessories-100057281296756/" target="_blank" aria-label="Facebook">f</a><a class="icon-btn" href="https://www.tiktok.com/@sameeracaraccessories" target="_blank" aria-label="TikTok">♪</a></div>
 </div></footer>
