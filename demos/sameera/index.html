@@ -590,8 +590,8 @@ function addService(){const n=sName.value.trim();if(!n)return alert('Add a servi
  f?readImg(f,1200,done):done(null)}
 
 /* bookings */
-/* Booking alerts go to this WhatsApp. TEST: Bhanuka's number. Change to 94774999600 (Sameera) for the real site. */
-const OWNER_WA='94767305420';
+/* Booking alerts go to this WhatsApp (Sameera Car Audio). */
+const OWNER_WA='94774999600';
 const BKEY='sca-demo-bookings-v1';let bookings=store.get(BKEY,[]);let bSvc='',bSlot='';
 const SLOTS=['9:00 AM','10:00 AM','11:00 AM','12:00 PM','1:00 PM','2:00 PM','3:00 PM','4:00 PM','5:00 PM'];
 function lkDate(off=0){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Colombo'}));d.setDate(d.getDate()+off);return d.toISOString().slice(0,10)}
