@@ -53,7 +53,7 @@ button{font:inherit;color:inherit}
 .cta-sm:hover{background:var(--red);color:#fff}
 .burger{display:none}body.admin .lockbtn{background:var(--red);color:#fff;border-color:var(--red)}
 .adminbar{display:none;position:fixed;left:50%;top:84px;z-index:60;transform:translateX(-50%);padding:10px 16px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:600;box-shadow:0 10px 30px -8px rgba(225,29,63,.7);white-space:nowrap}body.admin .adminbar{display:flex;gap:12px;align-items:center}.adminbar button{background:#fff;color:var(--red);border:0;border-radius:99px;padding:5px 12px;font-weight:700;cursor:pointer}
-@media(max-width:860px){.links,.nav .cta-sm{display:none}.burger{display:grid}.nav .bar{justify-content:space-between}.theme{margin-left:auto}}
+@media(max-width:860px){.links,.nav .cta-sm{display:none}.burger{display:grid}.nav .brand{margin-right:auto}}
 .sheet{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:rgba(6,6,10,.86);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);color:#fff;opacity:0;pointer-events:none;transition:opacity .35s;overflow-y:auto}
 .sheet::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 40% at 100% 0,rgba(225,29,63,.35),transparent),radial-gradient(50% 40% at 0 100%,rgba(120,60,255,.22),transparent)}
 .sheet.open{opacity:1;pointer-events:auto}
@@ -402,9 +402,12 @@ body.admin .bookings{display:block}
 .qb-sum .btn{justify-content:center;margin-top:auto}
 @media(max-width:900px){.qb{grid-template-columns:1fr}}
 /* language toggle */
-.langbtn{font:800 12px Inter;width:auto;padding:0 12px}
-html[lang=si] body{font-family:"Noto Sans Sinhala",Inter,system-ui,sans-serif}
-html[lang=si] h1,html[lang=si] h2,html[lang=si] h3{font-family:"Noto Sans Sinhala",Sora,sans-serif;letter-spacing:0;line-height:1.25}
+.langbtn{width:auto;height:42px;padding:3px;display:flex;gap:2px;font:700 12px Inter}
+.langbtn span{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:99px;color:var(--dim);transition:.25s}
+.langbtn .si{font-family:"Noto Sans Sinhala",sans-serif;font-size:12.5px;font-weight:600}
+html:not([lang=si]) .langbtn .en,html[lang=si] .langbtn .si{background:var(--text);color:var(--bg)}
+html[lang=si] body{font-family:Inter,"Noto Sans Sinhala",system-ui,sans-serif}
+html[lang=si] h2,html[lang=si] h3{font-family:Sora,"Noto Sans Sinhala",sans-serif;letter-spacing:-.01em;line-height:1.25}
 html[lang=si] .sec-head h2{font-size:clamp(30px,4vw,62px)}
 /* reveal */
 .js [data-r]{opacity:0;transform:translateY(40px)}
@@ -422,7 +425,7 @@ html[lang=si] .sec-head h2{font-size:clamp(30px,4vw,62px)}
  <a class="brand" href="#top" aria-label="Home"><img class="lg-l" src="logo-light.png" alt="Sameera Car Audio &amp; Accessories"><img class="lg-d" src="logo-dark.png" alt=""></a>
  <nav class="links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#videos">Videos</a><a href="#book">Book</a><a href="#contact">Contact</a></nav>
  <button class="icon-btn lockbtn" onclick="toggleAdmin()" aria-label="Owner login" title="Owner login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="badge" id="badge"></span></button>
- <button class="icon-btn langbtn" onclick="toggleLang()" id="langBtn" aria-label="Switch language">සිං</button><button class="icon-btn theme" onclick="toggleTheme()" aria-label="Switch light or dark"><svg id="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+ <button class="icon-btn langbtn" onclick="toggleLang()" id="langBtn" aria-label="Switch language සිංහල / English"><span class="si">සිංහල</span><span class="en">EN</span></button><button class="icon-btn theme" onclick="toggleTheme()" aria-label="Switch light or dark"><svg id="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
  <a class="cta-sm" href="https://wa.me/94774999600" target="_blank" rel="noopener">WhatsApp us →</a>
  <button class="icon-btn burger" onclick="sheet.classList.add('open')" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
 </div></div></header>
@@ -808,7 +811,7 @@ const SI={'Services':'සේවා','Our work':'අපේ වැඩ','Videos':'�
 'Ready for an upgrade?':'Upgrade එකකට ලෑස්තිද?','Send a photo of your car and tell us your idea. We usually reply the same day.':'වාහනේ photo එකක් එවලා ඔබේ අදහස කියන්න. සාමාන්‍යයෙන් එදිනම reply කරනවා.',
 'Visit us':'අපව හමුවෙන්න','Come see us in Yakkala.':'යක්කලට එන්න.','Open every day, 9 AM to 6 PM.':'හැමදාම උදේ 9 සිට හවස 6 දක්වා විවෘතයි.',
 'Your request':'ඔබේ ඉල්ලීම','💬 Get my free quote':'💬 නොමිලේ මිල ගන්න','Plan my upgrade →':'මගේ upgrade එක සැලසුම් කරන්න →','Transformations':'වෙනස්කම්'};
-function toggleLang(force){const si=force!==undefined?force:document.documentElement.lang!=='si';document.documentElement.lang=si?'si':'en';langBtn.textContent=si?'EN':'සිං';store.set('sca-lang',si?'si':'en');
+function toggleLang(force){const si=force!==undefined?force:document.documentElement.lang!=='si';document.documentElement.lang=si?'si':'en';store.set('sca-lang',si?'si':'en');
  $$('h2,h3,h4,p,a,button,span.eyebrow,b').forEach(el=>{if(el.children.length)return;const en=el.dataset.en||el.textContent.trim();if(!(en in SI))return;el.dataset.en=en;el.textContent=si?SI[en]:en})}
 if(store.get('sca-lang','en')==='si')toggleLang(true);
 
