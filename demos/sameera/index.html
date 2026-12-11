@@ -347,11 +347,71 @@ body.admin .bookings{display:block}
 .rv-new{position:absolute;top:16px;right:16px;font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:99px;background:#16a34a;color:#fff}
 .rv .del{top:auto;bottom:14px}
 @media(max-width:800px){.rv-top{grid-template-columns:1fr}.rv-list{grid-auto-flow:column;grid-auto-columns:85%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.rv{scroll-snap-align:center}}
+
+/* light theme: bright hero, ticker */
+[data-theme=light] .hero{color:var(--text);background:linear-gradient(180deg,#fff 0%,#fdf4f6 calc(100% - 220px),rgba(253,244,246,.6) calc(100% - 100px),transparent 100%)}
+[data-theme=light] .hero::before{background:radial-gradient(40% 35% at 78% 30%,rgba(225,29,63,.22),transparent 70%),radial-gradient(35% 30% at 15% 85%,rgba(120,60,255,.14),transparent 70%)}
+[data-theme=light] .hero p.lead{color:var(--dim)}
+[data-theme=light] .pill{background:rgba(255,255,255,.8);border-color:var(--line);color:var(--text);box-shadow:0 4px 16px -6px rgba(20,20,40,.15)}
+[data-theme=light] .hero .btn-ghost{background:#fff;color:var(--text);border-color:var(--line);box-shadow:0 4px 16px -6px rgba(20,20,40,.15)}
+[data-theme=light] .stats span{color:var(--dim)}
+[data-theme=light] .grad{background-image:linear-gradient(100deg,#0c0c12 0%,#7a1027 30%,var(--red) 60%,#ff7a1a 100%)}
+[data-theme=light] .tag{background:rgba(255,255,255,.85);border-color:var(--line);color:var(--text);box-shadow:0 10px 30px -10px rgba(20,20,40,.25)}
+[data-theme=light] .tag i{color:#fff}
+[data-theme=light] .stack .ph{box-shadow:0 30px 60px -20px rgba(60,20,40,.35);border-color:#fff}
+[data-theme=light] .logo-badge{filter:drop-shadow(0 10px 24px rgba(225,29,63,.25))}
+[data-theme=light] .marquee{background:#fff;border-bottom-color:var(--line)}
+[data-theme=light] .marquee .track span{color:#4b4f5c}
+
+/* gallery filter */
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:-10px 0 22px}
+.filt button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 13.5px Inter;cursor:pointer;transition:.25s}
+.filt button:hover{border-color:var(--red)}
+.filt button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.filt button span{opacity:.5;margin-left:5px;font-weight:500}
+.work.hide{display:none}
+/* before / after */
+.ba-wrap{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:stretch}
+.ba{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/10;background:var(--soft);border:1px solid var(--line);user-select:none;touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba .bf{clip-path:inset(0 calc(100% - var(--p,50%)) 0 0)}
+.ba .bf.sample{filter:grayscale(1) brightness(.62) contrast(.9) sepia(.25)}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--p,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 20px rgba(0,0,0,.5)}
+.ba .knob{position:absolute;top:50%;left:var(--p,50%);width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:99px;background:#fff;color:#111;display:grid;place-items:center;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ba .lb{position:absolute;top:16px;padding:6px 12px;border-radius:99px;font:800 11px Inter;letter-spacing:.1em;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(8px)}
+.ba .lb.l{left:16px}.ba .lb.r{right:16px;background:var(--red)}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ba-side{padding:26px;border-radius:26px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
+.ba-side h3{font-size:26px}
+.ba-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ba-pick button{aspect-ratio:1;border-radius:14px;overflow:hidden;border:2px solid transparent;padding:0;cursor:pointer;background:var(--soft)}
+.ba-pick button.on{border-color:var(--red)}
+.ba-pick img{width:100%;height:100%;object-fit:cover}
+.ba-note{font-size:12px;color:var(--dim)}
+@media(max-width:860px){.ba-wrap{grid-template-columns:1fr}.ba{aspect-ratio:4/5}}
+/* quote builder */
+.qb{display:grid;grid-template-columns:1fr 360px;gap:22px;padding:clamp(20px,3vw,36px);border-radius:30px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow)}
+.qb h4{font:700 13px Inter;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin:18px 0 10px}
+.qb h4:first-child{margin-top:0}
+.qb input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:15px}
+.qb .chipsel button{background:var(--bg);color:var(--text)}.qb .chipsel button.on{background:var(--red);border-color:var(--red);color:#fff}
+.qb-sum{border-radius:22px;padding:22px;background:linear-gradient(160deg,rgba(225,29,63,.16),transparent 60%),var(--soft);display:flex;flex-direction:column;gap:12px}
+.qb-sum ul{list-style:none;padding:0;display:grid;gap:6px;font-size:14.5px}
+.qb-sum li::before{content:"✓ ";color:var(--red);font-weight:800}
+.qb-sum .empty{color:var(--dim);font-size:14px}
+.qb-sum .btn{justify-content:center;margin-top:auto}
+@media(max-width:900px){.qb{grid-template-columns:1fr}}
+/* language toggle */
+.langbtn{font:800 12px Inter;width:auto;padding:0 12px}
+html[lang=si] body{font-family:"Noto Sans Sinhala",Inter,system-ui,sans-serif}
+html[lang=si] h1,html[lang=si] h2,html[lang=si] h3{font-family:"Noto Sans Sinhala",Sora,sans-serif;letter-spacing:0;line-height:1.25}
+html[lang=si] .sec-head h2{font-size:clamp(30px,4vw,62px)}
 /* reveal */
 .js [data-r]{opacity:0;transform:translateY(40px)}
 .js [data-r].in{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js [data-r]{opacity:1;transform:none}}
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;800&display=swap">
 </head>
 <body>
 <div id="progress"></div><div class="bgdots" aria-hidden="true"></div>
@@ -362,7 +422,7 @@ body.admin .bookings{display:block}
  <a class="brand" href="#top" aria-label="Home"><img class="lg-l" src="logo-light.png" alt="Sameera Car Audio &amp; Accessories"><img class="lg-d" src="logo-dark.png" alt=""></a>
  <nav class="links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#videos">Videos</a><a href="#book">Book</a><a href="#contact">Contact</a></nav>
  <button class="icon-btn lockbtn" onclick="toggleAdmin()" aria-label="Owner login" title="Owner login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="badge" id="badge"></span></button>
- <button class="icon-btn theme" onclick="toggleTheme()" aria-label="Switch light or dark"><svg id="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
+ <button class="icon-btn langbtn" onclick="toggleLang()" id="langBtn" aria-label="Switch language">සිං</button><button class="icon-btn theme" onclick="toggleTheme()" aria-label="Switch light or dark"><svg id="ticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></svg></button>
  <a class="cta-sm" href="https://wa.me/94774999600" target="_blank" rel="noopener">WhatsApp us →</a>
  <button class="icon-btn burger" onclick="sheet.classList.add('open')" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
 </div></div></header>
@@ -373,6 +433,7 @@ body.admin .bookings{display:block}
   <a href="#services"><i>✦</i>Services<small>01</small></a>
   <a href="#work"><i>◆</i>Our work<small>02</small></a>
   <a href="#videos"><i>▶</i>Videos<small>03</small></a>
+  <a href="#quote"><i>💬</i>Free quote<small>★</small></a>
   <a href="#book"><i>📅</i>Book a slot<small>04</small></a>
   <a href="#contact"><i>📍</i>Contact<small>05</small></a>
   <a href="#" class="owner" onclick="toggleAdmin();return false"><i>🔒</i>Owner login</a>
@@ -387,7 +448,7 @@ body.admin .bookings{display:block}
  <canvas id="stars"></canvas>
  <div class="wrap hero-grid">
   <div>
-   <div class="logo-badge" id="hlogo"><img src="logo-dark.png" alt="Sameera Car Audio &amp; Accessories"></div><br>
+   <div class="logo-badge" id="hlogo"><img class="lg-l" src="logo-light.png" alt="Sameera Car Audio &amp; Accessories"><img class="lg-d" src="logo-dark.png" alt=""></div><br>
    <a href="#reviews" class="pill hin"><span class="dot">4.5★</span> 176 Google reviews · 100% recommended on Facebook</a>
    <h1><span class="line"><span>Your car.</span></span><span class="line"><span class="grad">First class.</span></span></h1>
    <p class="lead hin">Car audio, starlight roofs, luxury leather interiors, Android screens and steering upgrades. Built with care in Yakkala.</p>
@@ -432,11 +493,45 @@ body.admin .bookings{display:block}
   <b>➕ Add a product or job (shop owner)</b>
   <input id="pName" placeholder="Name (e.g. Leather seat set – Toyota Hiace)">
   <div class="r"><input id="pPrice" placeholder="Price (e.g. 18,500) or leave empty"><select id="pStock"><option value="1">Available</option><option value="0">Out of stock</option></select></div>
+  <select id="pCat"><option>Starlight roofs</option><option>Seats &amp; leather</option><option>Screens</option><option>Steering</option><option>Audio</option><option>Lighting</option><option>Interior</option><option>Other</option></select>
   <input id="pPhoto" type="file" accept="image/*">
   <button class="btn btn-red" style="margin-top:8px" onclick="addProduct()">Save</button>
   <small>Demo mode: saves on this phone only. The real site saves online for every customer.</small>
  </div>
+ <div class="filt" id="filt" data-r></div>
  <div class="gallery" id="grid"></div>
+</div></section>
+
+<section id="ba" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><div><span class="eyebrow" data-r>Before &amp; after</span><h2 data-r>Drag to see the difference.</h2></div><p data-r>Slide the handle left and right to compare a car before and after our work.</p></div>
+ <div class="admin-panel">
+  <b>🔁 Add a before &amp; after pair (shop owner)</b>
+  <input id="baName" placeholder="Job name (e.g. Prius full interior)">
+  <label class="muted">Before photo</label><input id="baB" type="file" accept="image/*">
+  <label class="muted">After photo</label><input id="baA" type="file" accept="image/*">
+  <button class="btn btn-red" style="margin-top:8px" onclick="addBA()">Save pair</button>
+  <small>Take both photos from the same angle for the best effect.</small>
+ </div>
+ <div class="ba-wrap">
+  <div class="ba" id="ba" data-r><img id="baAfter" alt="After"><img id="baBefore" class="bf" alt="Before"><span class="lb l">BEFORE</span><span class="lb r">AFTER</span><span class="line"></span><span class="knob">⟷</span><input type="range" min="0" max="100" value="50" id="baRange" aria-label="Compare before and after"></div>
+  <div class="ba-side" data-r><span class="eyebrow">Transformations</span><h3 id="baTitle"></h3><p class="muted" id="baDesc"></p><div class="ba-pick" id="baPick"></div><p class="ba-note" id="baNote"></p><a class="btn btn-red" href="#quote">Plan my upgrade →</a></div>
+ </div>
+</div></section>
+
+<section id="quote" style="padding-top:0"><div class="wrap">
+ <div class="sec-head"><div><span class="eyebrow" data-r>Free quote</span><h2 data-r>Plan your upgrade in 30 seconds.</h2></div><p data-r>Pick your vehicle and what you want. We'll send a clear price on WhatsApp, free.</p></div>
+ <div class="qb" data-r>
+  <div>
+   <h4>1 · Your vehicle</h4>
+   <div class="chipsel" id="qType"></div>
+   <input id="qModel" placeholder="Model and year (e.g. Toyota Prius 2016)" style="margin-top:10px" oninput="qSum()">
+   <h4>2 · What do you want?</h4>
+   <div class="chipsel" id="qSvc"></div>
+   <h4>3 · Budget</h4>
+   <div class="chipsel" id="qBud"></div>
+  </div>
+  <div class="qb-sum"><b style="font-family:Sora;font-size:20px">Your request</b><div id="qOut"></div><a class="btn btn-wa" id="qGo" href="#" target="_blank" rel="noopener" onclick="return qSend()">💬 Get my free quote</a><small class="muted">Opens WhatsApp with your request ready to send.</small></div>
+ </div>
 </div></section>
 
 <section id="reviews" style="padding-top:0"><div class="wrap">
@@ -576,21 +671,21 @@ setIcon();
 
 /* products */
 const SAMPLE=[
- {n:'Luxury leather seat upgrade',p:'',s:1,img:'fb/p5.jpg'},{n:'Starlight roof (galaxy LED)',p:'',s:1,img:'fb/p6.jpg'},
- {n:'Sport multifunction steering wheel',p:'',s:1,img:'fb/p3.jpg'},{n:'Android dashboard screen',p:'',s:1,img:'fb/p4.jpg'},
- {n:'Full interior makeover',p:'',s:1,img:'fb/p2.jpg'},{n:'Starlight roof + red leather combo',p:'',s:1,img:'fb/p7.jpg'}];
-const KEY='sca-demo-products-v3';let items=store.get(KEY,SAMPLE);
+ {n:'Luxury leather seat upgrade',p:'',s:1,img:'fb/p5.jpg',c:'Seats & leather'},{n:'Starlight roof (galaxy LED)',p:'',s:1,img:'fb/p6.jpg',c:'Starlight roofs'},
+ {n:'Sport multifunction steering wheel',p:'',s:1,img:'fb/p3.jpg',c:'Steering'},{n:'Android dashboard screen',p:'',s:1,img:'fb/p4.jpg',c:'Screens'},
+ {n:'Full interior makeover',p:'',s:1,img:'fb/p2.jpg',c:'Interior'},{n:'Starlight roof + red leather combo',p:'',s:1,img:'fb/p7.jpg',c:'Starlight roofs'}];
+const KEY='sca-demo-products-v4';let items=store.get(KEY,SAMPLE);
 function render(){const g=$('#grid');g.innerHTML='';
  items.forEach((it,i)=>{const c=document.createElement('div');c.className='work';c.dataset.r='';c.style.setProperty('--d',(i%3)*.08+'s');
   c.innerHTML=(it.img?`<img src="${it.img}" alt="" loading="lazy">`:'<div class="ph0">🚗</div>')+(it.s?'':'<span class="oos">Out of stock</span>')+'<button class="del" aria-label="Delete">✕</button><div class="cap"><b></b><span></span></div>';
   c.querySelector('b').textContent=it.n;c.querySelector('.cap span').textContent=/^[0-9]/.test(it.p||'')?'Rs. '+it.p:'Ask price →';
   c.querySelector('.del').onclick=e=>{e.stopPropagation();items.splice(i,1);store.set(KEY,items);render()};
   c.onclick=()=>{if(it.img){$('#lbimg').src=it.img;$('#lb').classList.add('open')}};
-  g.appendChild(c)});observe()}
+  g.appendChild(c)});observe();if(window.filt){renderFilter();applyFilter()}}
 function toggleAdmin(){if(!document.body.classList.contains('admin')){const p=prompt('Owner password (demo: 1234)');if(p!=='1234')return}document.body.classList.toggle('admin');if(document.body.classList.contains('admin'))$(bookings.some(b=>b.status==='new')?'#bookings':'#work').scrollIntoView({behavior:'smooth',block:'start'})}
 function readImg(f,max,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);cb(cv.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)}
 function addProduct(){const n=pName.value.trim();if(!n)return alert('Add a name');const f=pPhoto.files[0];
- const done=img=>{items.unshift({n,p:pPrice.value.trim(),s:+pStock.value,img});store.set(KEY,items);render();pName.value=pPrice.value='';pPhoto.value=''};
+ const done=img=>{items.unshift({n,p:pPrice.value.trim(),s:+pStock.value,img,c:pCat.value});store.set(KEY,items);render();pName.value=pPrice.value='';pPhoto.value=''};
  f?readImg(f,900,done):done(null)}
 
 /* videos: cover cards + popup player (no auto-embeds, so TikTok never blocks the page) */
@@ -632,10 +727,10 @@ addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').s
    stars.push({a,r,z:Math.random()*.9+.1,s:Math.random()*1.5+.3,tw:Math.random()*6.28,hue:Math.random()<.18?(Math.random()<.5?350:270):0})}}
  size();addEventListener('resize',size);
  addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)},{passive:true});
- function frame(){t+=reduce?0:.0006;x.clearRect(0,0,w,h);const cx=w*.72,cy=h*.38;
+ function frame(){const lt=document.documentElement.dataset.theme==='light';t+=reduce?0:.0006;x.clearRect(0,0,w,h);const cx=w*.72,cy=h*.38;
   for(const s of stars){const a=s.a+t*(1.4-s.z),px=cx+Math.cos(a)*s.r*1.15-mx*40*s.z,py=cy+Math.sin(a)*s.r*.55-my*30*s.z;
    if(px<-5||px>w+5||py<-5||py>h+5)continue;const al=.35+.65*Math.abs(Math.sin(s.tw+=.02*s.z));
-   x.fillStyle=s.hue?`hsla(${s.hue},100%,75%,${al})`:`rgba(255,255,255,${al*s.z})`;x.beginPath();x.arc(px,py,s.s*s.z+.2,0,6.283);x.fill()}
+   x.fillStyle=s.hue?`hsla(${s.hue},${lt?'85%,55%':'100%,75%'},${al})`:(lt?`rgba(40,20,50,${al*s.z*.55})`:`rgba(255,255,255,${al*s.z})`);x.beginPath();x.arc(px,py,s.s*s.z+.2,0,6.283);x.fill()}
   if(!document.hidden)requestAnimationFrame(frame);else setTimeout(()=>requestAnimationFrame(frame),500)}
  frame()})();
 
@@ -660,6 +755,63 @@ const ICONS={audio:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><ci
 const SKEY='sca-demo-services-v1';let svcs=store.get(SKEY,SSAMPLE);
 const LAYOUT=['span2 row2','','','span2','','',''];
 
+function escH(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+/* ---- gallery filter ---- */
+let curCat='All';
+function renderFilter(){const cats={};items.forEach(it=>{const c=it.c||'Other';cats[c]=(cats[c]||0)+1});
+ const keys=['All',...Object.keys(cats)];filt.innerHTML=keys.map(k=>`<button class="${k===curCat?'on':''}" data-c="${escH(k)}">${escH(k)}<span>${k==='All'?items.length:cats[k]}</span></button>`).join('');
+ filt.querySelectorAll('button').forEach(b=>b.onclick=()=>{curCat=b.dataset.c;renderFilter();applyFilter()})}
+function applyFilter(){$$('#grid .work').forEach((el,i)=>el.classList.toggle('hide',curCat!=='All'&&(items[i].c||'Other')!==curCat))}
+
+/* ---- before / after ---- */
+const BAKEY='sca-demo-ba-v1';
+const BASAMPLE=[{n:'Full red leather interior',d:'Custom red and black leather seats with diamond stitching.',a:'fb/p5.jpg',s:1},{n:'Starlight roof',d:'Fibre-optic star headliner with a moving galaxy.',a:'fb/p6.jpg',s:1},{n:'Leather + starlight combo',d:'A complete luxury cabin in one visit.',a:'fb/p7.jpg',s:1}];
+let bas=store.get(BAKEY,BASAMPLE),baI=0;
+function showBA(i){baI=i;const x=bas[i];baAfter.src=x.a;baBefore.src=x.b||x.a;baBefore.classList.toggle('sample',!!x.s);baTitle.textContent=x.n;baDesc.textContent=x.d||'';
+ baNote.textContent=x.s?'Demo preview: the "before" side is a darkened copy. Sameera uploads real before and after photos.':'';
+ baPick.innerHTML=bas.map((y,j)=>`<button class="${j===i?'on':''}" aria-label="${escH(y.n)}"><img src="${y.a}" alt=""></button>`).join('');
+ baPick.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>showBA(j))}
+function setBA(v){$('#ba').style.setProperty('--p',v+'%')}
+baRange.addEventListener('input',e=>setBA(e.target.value));
+function addBA(){const n=baName.value.trim(),fb=baB.files[0],fa=baA.files[0];if(!n||!fb||!fa)return alert('Add a name and both photos');
+ readImg(fb,1200,b=>readImg(fa,1200,a=>{bas.unshift({n,d:'',a,b});store.set(BAKEY,bas);showBA(0);baName.value='';baB.value=baA.value='';toast('Saved ✅','Your before & after is now first.')}))}
+showBA(0);
+(function(){let done=false;new IntersectionObserver(es=>{if(done||!es[0].isIntersecting)return;done=true;let t0=null;const run=t=>{t0=t0||t;const k=Math.min(1,(t-t0)/1600),v=50+Math.sin(k*Math.PI*2)*28*(1-k);setBA(v);if(k<1)requestAnimationFrame(run);else setBA(50)};requestAnimationFrame(run)},{threshold:.5}).observe($('#ba'))})();
+
+/* ---- quote builder ---- */
+const Q={type:'Car',svc:new Set(),bud:'Not sure'};
+function chips(el,list,isOn,click){el.innerHTML=list.map(v=>`<button type="button" class="${isOn(v)?'on':''}">${escH(v)}</button>`).join('');el.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{click(list[i]);qRender()})}
+function qRender(){chips(qType,['Car','SUV / Jeep','Van','Pickup / Cab'],v=>Q.type===v,v=>Q.type=v);
+ chips(qSvc,svcs.map(x=>x.n),v=>Q.svc.has(v),v=>Q.svc.has(v)?Q.svc.delete(v):Q.svc.add(v));
+ chips(qBud,['Under Rs. 25,000','Rs. 25,000–75,000','Rs. 75,000–150,000','Rs. 150,000+','Not sure'],v=>Q.bud===v,v=>Q.bud=v);qSum()}
+function qSum(){const m=qModel.value.trim();qOut.innerHTML=`<ul><li>${escH(Q.type)}${m?' · '+escH(m):''}</li>${[...Q.svc].map(v=>`<li>${escH(v)}</li>`).join('')||''}<li>Budget: ${escH(Q.bud)}</li></ul>${Q.svc.size?'':'<p class="empty">Pick at least one upgrade.</p>'}`}
+function qSend(){if(!Q.svc.size){alert('Pick at least one upgrade');return false}
+ const m=qModel.value.trim(),txt=`Hi Sameera Car Audio! I'd like a quote.\n🚗 ${Q.type}${m?' – '+m:''}\n🔧 ${[...Q.svc].join(', ')}\n💰 Budget: ${Q.bud}\n(Sent from your website)`;
+ qGo.href='https://wa.me/'+OWNER_WA+'?text='+encodeURIComponent(txt);return true}
+qRender();
+
+/* ---- Sinhala / English ---- */
+const SI={'Services':'සේවා','Our work':'අපේ වැඩ','Videos':'වීඩියෝ','Book':'Book කරන්න','Contact':'සම්බන්ධ වන්න',
+'Car audio, starlight roofs, luxury leather interiors, Android screens and steering upgrades. Built with care in Yakkala.':'Car audio, starlight roofs, සුඛෝපභෝගී leather interiors, Android screens සහ steering upgrades. යක්කලදී ආදරයෙන් හදනවා.',
+'What we do':'අපි කරන දේ','Every upgrade your car deserves.':'ඔබේ වාහනයට ඕන හැම upgrade එකක්ම.',
+"From a new speaker to a full luxury interior. Tell us your car and your budget on WhatsApp, and we'll suggest the best option.":'අලුත් speaker එකක ඉඳන් සම්පූර්ණ luxury interior එකක් දක්වා. ඔබේ වාහනයයි budget එකයි WhatsApp කරන්න, හොඳම option එක අපි කියන්නම්.',
+'Our latest work':'අපේ අලුත්ම වැඩ','Made in Yakkala. Loved island-wide.':'හැදුවේ යක්කල. ආදරය දිවයින පුරා.',
+"Tap any photo to see it big. Ask us on WhatsApp for today's prices.":'ලොකුවට බලන්න photo එක ඔබන්න. අද මිල ගණන් WhatsApp එකෙන් අහන්න.',
+'Before & after':'කලින් සහ පසුව','Drag to see the difference.':'ඇදලා වෙනස බලන්න.','Slide the handle left and right to compare a car before and after our work.':'අපේ වැඩට කලින් සහ පස්සේ වාහනය බලන්න handle එක දෙපැත්තට අදින්න.',
+'Free quote':'නොමිලේ මිල ගණන්','Plan your upgrade in 30 seconds.':'තත්පර 30න් ඔබේ upgrade එක සැලසුම් කරන්න.',"Pick your vehicle and what you want. We'll send a clear price on WhatsApp, free.":'වාහනයයි ඕන දේයි තෝරන්න. පැහැදිලි මිලක් WhatsApp එකට නොමිලේ එවන්නම්.',
+'Google reviews':'Google reviews','Rated 4.5★ by 176 drivers.':'රියදුරන් 176 දෙනෙක්ගෙන් 4.5★.','Real reviews from our Google page. The newest good review always shows first.':'අපේ Google page එකේ ඇත්ත reviews. අලුත්ම හොඳ review එක හැමවිටම උඩින්.',
+'Watch us work':'අපි වැඩ කරන හැටි','Straight from our TikTok.':'කෙලින්ම අපේ TikTok එකෙන්.','Trusted online':'Online විශ්වාසය','Thousands follow our work every week.':'හැම සතියෙම දහස් ගණනක් අපේ වැඩ බලනවා.',
+'Book online':'Online book කරන්න','Reserve your fitting slot.':'ඔබේ වෙලාව වෙන් කරගන්න.',"Pick a service, a day and a time. We'll confirm on WhatsApp, usually within the hour.":'සේවාව, දවස, වෙලාව තෝරන්න. පැයක් ඇතුළත WhatsApp එකෙන් confirm කරනවා.',
+'Book via WhatsApp →':'WhatsApp එකෙන් book කරන්න →','How it works':'වැඩ කරන විදිහ','Four easy steps.':'පහසු පියවර හතරයි.',
+'Message us':'Message කරන්න','Send your car model and what you want on WhatsApp.':'වාහනේ model එකයි ඕන දේයි WhatsApp කරන්න.','Get a price':'මිල දැනගන්න','We send options and a clear price. No surprises.':'Options සහ පැහැදිලි මිලක් එවනවා. හංගපු ගාස්තු නැහැ.',
+'Book a day':'දවසක් වෙන් කරන්න','Bring your car to our Yakkala shop.':'වාහනය යක්කල shop එකට ගේන්න.','Drive happy':'සතුටින් යන්න','Clean fitting, tested before you leave.':'පිළිවෙළට fit කරලා, යන්න කලින් test කරනවා.',
+'Ready for an upgrade?':'Upgrade එකකට ලෑස්තිද?','Send a photo of your car and tell us your idea. We usually reply the same day.':'වාහනේ photo එකක් එවලා ඔබේ අදහස කියන්න. සාමාන්‍යයෙන් එදිනම reply කරනවා.',
+'Visit us':'අපව හමුවෙන්න','Come see us in Yakkala.':'යක්කලට එන්න.','Open every day, 9 AM to 6 PM.':'හැමදාම උදේ 9 සිට හවස 6 දක්වා විවෘතයි.',
+'Your request':'ඔබේ ඉල්ලීම','💬 Get my free quote':'💬 නොමිලේ මිල ගන්න','Plan my upgrade →':'මගේ upgrade එක සැලසුම් කරන්න →','Transformations':'වෙනස්කම්'};
+function toggleLang(force){const si=force!==undefined?force:document.documentElement.lang!=='si';document.documentElement.lang=si?'si':'en';langBtn.textContent=si?'EN':'සිං';store.set('sca-lang',si?'si':'en');
+ $$('h2,h3,h4,p,a,button,span.eyebrow,b').forEach(el=>{if(el.children.length)return;const en=el.dataset.en||el.textContent.trim();if(!(en in SI))return;el.dataset.en=en;el.textContent=si?SI[en]:en})}
+if(store.get('sca-lang','en')==='si')toggleLang(true);
+
 /* ---- Google reviews: only 4-5 stars, newest first ---- */
 const RKEY='sca-demo-reviews-v1';
 const RSAMPLE=[
@@ -669,7 +821,6 @@ const RSAMPLE=[
  {n:'Sakila D.',s:5,d:'2026-03-12',t:'Installed several accessories for a Toyota Raize: rat guard, window tint, 3D carpet, steering wheel cover, sun visors and mud guards.'},
  {n:'Nalinda W.',s:5,d:'2025-12-15',t:'Excellent, really exceptional. Very nice, professional staff and a very reasonable price. Great, classy work on my Allion.'}];
 let reviews=store.get(RKEY,RSAMPLE);
-const escH=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function ago(d){const days=Math.floor((Date.now()-new Date(d))/864e5);if(days<1)return'today';if(days<7)return days+' day'+(days>1?'s':'')+' ago';if(days<30){const w=Math.floor(days/7);return w+' week'+(w>1?'s':'')+' ago'}if(days<365){const m=Math.floor(days/30);return m+' month'+(m>1?'s':'')+' ago'}const y=Math.floor(days/365);return y+' year'+(y>1?'s':'')+' ago'}
 function renderReviews(){const list=reviews.filter(r=>r.s>=4).sort((a,b)=>b.d.localeCompare(a.d));
  rvList.innerHTML=list.map((r,i)=>{const fresh=(Date.now()-new Date(r.d))/864e5<14;return`<article class="rv${i===0?' first':''}">${fresh?'<span class="rv-new">NEW</span>':''}<div class="stars">${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</div><p>“${escH(r.t)}”</p><div class="rv-who"><span class="rv-av">${escH(r.n[0])}</span><span><b>${escH(r.n)}</b><small>${ago(r.d)} · Google</small></span></div><button class="del" onclick="delReview('${r.d}','${escH(r.n).replace(/'/g,'')}')" aria-label="Delete">✕</button></article>`}).join('')}
